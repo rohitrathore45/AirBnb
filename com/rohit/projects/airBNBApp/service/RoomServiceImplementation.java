@@ -24,7 +24,6 @@ public class RoomServiceImplementation implements RoomService{
 
     private final HotelRepository hotelRepository;
     private final InventoryService inventoryService;
-
     private final ModelMapper modelMapper;
 
     @Override
@@ -73,7 +72,7 @@ public class RoomServiceImplementation implements RoomService{
         Room room = roomRepository
                 .findById(roomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found with id : " + roomId));
-        inventoryService.deleteFutureInventories(room);
+        inventoryService.deleteInventories(room);
         roomRepository.deleteById(roomId);
     }
 }
